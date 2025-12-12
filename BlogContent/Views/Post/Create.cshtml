@@ -1,0 +1,105 @@
+﻿@model BlogContent.Models.ViewModels.PostViewModel
+
+@{
+    ViewData["Title"] = "Create Post";
+}
+
+<style>
+    body.dark-mode {
+        background-color: rgba(20, 14, 17, 0.8);
+        color: #fff;
+    }
+
+    .content-wapper{
+        padding:20px;
+        max-width:1000px;
+        margin:0 auto;
+        font-family:sans-serif;
+
+    }
+</style>
+<div class="content-wapper">
+    <div class="row">
+        <div class="col-6">
+            <h2>@ViewData["Title"]</h2>
+
+        </div>
+        <div class="col-6 text-end">
+           @* text-end=text-start = text ကို ဘယ်ဘက်ချရိုး
+            text-center = အလယ်တည့်
+            text-end = ညာဘက်ချရိုး *@
+            <a class="btn btn-info mt-1"asp-action="Index"asp-controller="Post">Back to List</a>
+        </div>
+    </div>
+    <hr />
+
+    @* asp-action="Create" controller ka Crate enctype="multipart/form-data" ka uptoad to form data*@
+    <form asp-action="Create"asp-controller="Post"method="post"enctype="multipart/form-data">
+       <div class="validation-summary">
+           <div asp-validation-summary="All"class="text-danger"></div>
+       </div>
+        
+        
+        <div class="form-group">
+            <label asp-for="Postview.PostTitle"></label>
+            <input asp-for="Postview.PostTitle"class="form-control"class="text-danger"/>
+     </div>       
+            @* asp-for="Postview.PostTitle" ဆိုတာ
+HTML input ကို Model ထဲက PostTitle property နဲ့ bind လုပ်ပေးတဲ့ Razor Tag Helper ပါ။
+ *@
+ <div class="form-group">
+     <label asp-for="Postview.CategoryId"></label>
+                @* Model = ViewModel object (data passed from Controller → View *@
+     <select asp-for="Postview.CategoryId"asp-items="Model.PostviewCategories"class="form-control">
+     <option value="">Select Category</option>
+     <span asp-validation-for="Postview.CategoryId"></span>
+     </select>
+ </div>
+ 
+ <div class="form-group">
+           <label asp-for="Postview.PostAuthor"></label>
+            <input asp-for="Postview.PostAuthor" class="form-control" />
+@* <span asp-validation-for="Postview.PostAuthor"class="text-danger"></span> *@
+
+ </div>
+
+ <div class="form-group">
+     <label asp-for="Postview.PostContent"></label>
+            <textarea  asp-for="Postview.PostContent" class="form-control" rows="5">
+</textarea>
+ </div>
+
+ <div class="form-group">
+            <label asp-for="PostviewFeatureImage"></label>
+            <input asp-for="PostviewFeatureImage" class="form-control" />
+ </div>
+            <button type="submit" class="btn btn-primary mt-2">Create</button>
+        
+    </form>
+
+
+
+</div>
+
+@section Scripts{
+    <script src="https://cdn.tiny.cloud/1/abktes7pm049cotu5omjb7fzczybf7gnil1j03hw8ikfoloh/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+ <script>
+                      tinymce.init({
+          selector: 'textarea',
+          
+        //   plugins: [
+        //     'advlist', 'autolink', 'link', 'image', 'lists', 'charmap', 'preview', 'anchor', 'pagebreak',
+        //     'searchreplace', 'wordcount', 'visualblocks', 'code', 'fullscreen', 'insertdatetime', 'media',
+        //     'table', 'emoticons', 'help'
+        //   ],
+        //   toolbar: 'undo redo | styles | bold italic | alignleft aligncenter alignright alignjustify | ' +
+        //     'bullist numlist outdent indent | link image | print preview media fullscreen | ' +
+        //     'forecolor backcolor emoticons | help',
+        //   menu: {
+        //     favs: { title: 'My Favorites', items: 'code visualaid | searchreplace | emoticons' }
+        //   },
+        //   menubar: 'favs file edit view insert format tools table help',
+        //   content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
+        // });
+</script>
+}

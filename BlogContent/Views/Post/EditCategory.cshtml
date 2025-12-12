@@ -1,0 +1,53 @@
+﻿@model BlogContent.Models.ViewModels.CategoryViewModel
+@{
+    ViewData["Title"] = "Edit Category";
+}
+<style>
+    body.dark-mode {
+        background-color: rgba(20, 14, 17, 0.8);
+        color: #eaeaea;
+    }
+
+    .content-wrapper {
+        padding: 25px;
+        max-width: 700px;
+        margin: 0 auto;
+        font-family: Arial, sans-serif;
+    }
+
+    .card-custom {
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        background: #fff;
+    }
+
+
+    label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0">@ViewData["Title"]</h2>
+        <a class="btn btn-info" asp-action="Index" asp-controller="Post">Back to List</a>
+    </div>
+
+    <div class="card-custom">
+        <form asp-action="EditCategory" asp-controller="Post" method="post">
+
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <input asp-for="cid" type="hidden" />
+
+            <div class="mb-3">
+                <label class="text-dark"asp-for="categoryName"></label>
+                <input asp-for="categoryName" class="form-control" placeholder="Enter Category Name" />
+
+          
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2">Add Category</button>
+        </form>
+    </div>
+</div>

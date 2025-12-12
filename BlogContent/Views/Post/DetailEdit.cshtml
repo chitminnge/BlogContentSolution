@@ -1,0 +1,82 @@
+﻿@model EditViewModel
+
+@{
+    ViewData["Title"] = "Edit Post";
+}
+
+<style>
+    body.dark-mode {
+        background-color: rgba(20, 14, 17, 0.8);
+        color: #fff;
+    }
+
+    .content-wrapper {
+        padding: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+        font-family: sans-serif;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="row mb-3">
+        <div class="col-6">
+            <h2>@ViewData["Title"]</h2>
+        </div>
+        <div class="col-6 text-end">
+            <a class="btn btn-info mt-1" asp-action="Index" asp-controller="Post">Back to List</a>
+        </div>
+    </div>
+    <hr />
+
+    <form asp-action="DetailEdit" asp-controller="Post" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <input asp-for="EditPost.PostId" type="hidden" />
+
+        <div class="form-group mb-2">
+            <label asp-for="EditPost.PostTitle"></label>
+            <input asp-for="EditPost.PostTitle" class="form-control" />
+            <span asp-validation-for="EditPost.PostTitle" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-2">
+            <label asp-for="EditPost.CategoryId"></label>
+            <select asp-for="EditPost.CategoryId" asp-items="Model.EditCategories" class="form-control">
+                <option value="">Select Category</option>
+            </select>
+            <span asp-validation-for="EditPost.CategoryId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-2">
+            <label asp-for="EditPost.PostAuthor"></label>
+            <input asp-for="EditPost.PostAuthor" class="form-control" />
+            <span asp-validation-for="EditPost.PostAuthor" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-2">
+            <label asp-for="EditPost.PostContent"></label>
+            <textarea asp-for="EditPost.PostContent" class="form-control" rows="10"></textarea>
+            <span asp-validation-for="EditPost.PostContent" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-2">
+            <label asp-for="EditFeatureImage"></label>
+            <input asp-for="EditFeatureImage" type="file" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Save Changes</button>
+        <a asp-action="Index" class="btn btn-secondary mt-2">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.tiny.cloud/1/abktes7pm049cotu5omjb7fzczybf7gnil1j03hw8ikfoloh/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+
+    <script>
+        tinymce.init({
+            selector: 'textarea',
+                     valid_elements : '*[*]' // allow all HTML tags
+        });
+    </script>
+}

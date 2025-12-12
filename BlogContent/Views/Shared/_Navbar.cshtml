@@ -1,0 +1,103 @@
+﻿@* @page
+@model BlogContent.Views.Shared._NavbarModel
+@{
+} *@
+<style> 
+    /* Logo Container */
+    .navbar-brand .logo {
+        font-family: 'Poppins', sans-serif; /* modern font */
+        font-weight: 700;
+        font-size: 28px;
+        color: #f7cf2d; /* nice blue */
+        position: relative;
+        letter-spacing: 2px;
+        transition: all 0.3s ease;
+    }
+
+        /* Add stylish underline on hover */
+        .navbar-brand .logo:hover h2::after {
+            width: 100%;
+        }
+
+        /* Optional animated underline */
+        .navbar-brand .logo h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 3px;
+            background: #ffdd00; /* bright accent color */
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Optional: subtle shadow */
+        .navbar-brand .logo h2 {
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+</style>
+
+
+<nav class="navbar navbar-expand-lg" style="background:#4ca868;" data-bs-theme="light">
+    <div class="container-fluid">
+
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="/Post/Index">
+            <div class="logo">
+                <h2>BEEN Blog</h2>
+            </div>
+        </a>
+
+
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarColor01" aria-controls="navbarColor01"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Items -->
+        <div class="collapse navbar-collapse" id="navbarColor01">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-action="Index"asp-controller="Post">Home</a>
+                </li>
+
+                
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-action="AddCategory" asp-controller="Post">Category</a>
+                    </li>
+                }
+            </ul>
+
+
+
+
+           
+            <!-- Dark/Light Mode Button -->
+            <div class="d-flex justify-content-between align-items-center">
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a asp-action="Logout" asp-controller="Auth" class="btn btn-outline-primary">Logout</a>
+                }
+                else
+                {
+                    <div>
+                        <a asp-action="Login" asp-controller="Auth" class=" btn  me-2" style="background:#4ca868;">Login</a>
+                        <a asp-action="Register" asp-controller="Auth" class="btn style="background:#4ca868;">Register</a>
+                    </div>
+                }
+
+                <button id="modeToggle" class="mode-toggle">🌙</button>
+            </div>
+
+
+        </div>
+    </div>
+</nav>

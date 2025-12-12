@@ -1,0 +1,173 @@
+﻿@model Post
+
+@{
+    ViewData["Title"] = Model.PostTitle;
+}
+
+<style>
+    .content-wrapper {
+        padding: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+        font-family: sans-serif;
+    }
+
+    .feature-image {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #ccc;
+        margin: 20px 0;
+    }
+
+    .post-content {
+        background-color: transparent;
+        color: #000;
+    }
+
+    body.dark-mode .post-content {
+        background-color: #1e1e1e !important;
+        color: #fff !important;
+    }
+</style>
+
+
+<div class="content-wrapper">
+
+
+    <div class="d-flex justify-content-center justify-content-md-end mb-3">
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="btn-group" role="group" aria-label="Post Actions">
+            <a asp-action="Index" asp-controller="Post" class="btn btn-info">Back to List</a>
+            <a asp-action="DetailEdit" asp-controller="Post" asp-route-id="@Model.PostId" class="btn btn-success">Edit Post</a>
+            <a class="btn btn-danger" asp-action="Delete" asp-controller="Post" asp-route-id="@Model.PostId">Delete Post</a>
+        </div>
+    }
+    else
+    {
+        <a asp-action="Index" asp-controller="Post" class="btn btn-info">Back to List</a>
+    }
+
+</div>
+
+  
+    <!-- Title -->
+    <h1 class="mb-3">@Model.PostTitle</h1>
+
+    <!-- Author & Date -->
+    <p>
+        <span class="badge bg-primary">By:</span> @Model.PostAuthor |
+        <span class="badge bg-primary">Published on:</span> @Model.PostPublishedDate.ToString("MMM dd, yyyy")
+    </p>
+
+    <!-- Category -->
+    <p>
+        <span class="badge bg-secondary">Category:</span> @Model.PostCategory.CategoryName
+    </p>
+
+    <!-- Feature Image -->
+    <img class="feature-image" src="@Model.PostFeatureImagePath" alt="@Model.PostTitle" />
+
+    <hr />
+
+    <!-- Content -->
+    <div class="p-3 fs-5 post-content">
+        @Html.Raw(Model.PostContent)
+    </div>
+
+    <hr />
+
+    <!-- Comments -->
+    @if (Model.PostComments.Any())
+    {
+        <div id="commentSection">
+            @foreach (var comment in Model.PostComments)
+            {
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+<h5 class="card-title">@comment.CommentUserName</h5>
+                  
+                    <p class="card-text">@comment.CommentContent</p>
+                        <span>@comment.CommentDate.ToString("MMMM dd,yyyy"); </span>
+                    </div>
+                    
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">No comments yet. Be the first to comment.</p>
+    }
+
+    <!-- this is for  Authoize [AddComment] postController ka-->
+ @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+     
+            <h4>Add a Comment</h4>
+
+            <form id="commentForm">
+                <div class="form-group">
+                    <label for="cUserName">Name</label>
+                    <input type="text" id="cUserName" name="cUserName" required class="form-control" />
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="cContent">Content</label>
+                    <textarea id="cContent" name="cContent" required class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3 rounded">Submit Comment</button>
+            </form>
+   
+    }
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            $("#commentForm").on("submit", function (event) {
+                event.preventDefault();
+
+                var username = $("#cUserName").val();
+                var content = $("#cContent").val();
+                var postId = @Model.PostId;
+
+                $.ajax({
+                    url: '@Url.Action("AddComment", "Post")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        CommentUserName: username,
+                        CommentContent: content,
+                        PostId: postId
+                    }),
+success: function (response) {
+    $("#commentForm")[0].reset();
+
+    $("#commentSection").append(`
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">${response.username}</h5>
+                <p class="card-text">${response.content}</p>
+                <span>${response.commentDate}</span>
+            </div>
+        </div>
+    `);
+}
+                });
+            });
+
+        });
+    </script>
+}

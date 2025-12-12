@@ -1,0 +1,54 @@
+﻿
+body.dark-mode {
+    background-color: rgba(20, 14, 17, 0.8);
+    color: #fff;
+}
+
+/* Sidebar */
+.dark-mode .sidebar {
+    /*      background: #1e1e1e !important;*/
+    border-color: #333 !important;
+}
+
+/* Cards */
+.dark-mode .card {
+    background-color: rgba(20, 14, 17, 0.8);
+    color: #fff;
+    border: 1px solid #333;
+}
+
+.post-date {
+    color: #121212; /* Light mode (default) → black */
+}
+
+.dark-mode .post-date {
+    color: #ccc; /* Dark mode → light gray/white */
+}
+
+/* List group */
+.dark-mode .list-group-item {
+    background-color: rgba(20, 14, 17, 0.8);
+    color: #fff;
+    border-color: #333;
+}
+
+/* Buttons */
+.dark-mode .btn-outline-primary {
+    border-color: #fff;
+    color: #fff;
+}
+
+    .dark-mode .btn-outline-primary:hover {
+        background-color: #fff;
+        color: #000000;
+    }
+
+
+/* Top toggle button */
+.mode-toggle {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 1.4rem;
+}
+
